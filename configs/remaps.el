@@ -11,13 +11,27 @@
     (keymap-set map key fun)
     (when remaps (apply 'set-keys-on-map map remaps))))
 
+(defun backward-paragraph-no-shift-select ()
+  "Like `backward-paragraph' but without shift selection."
+  (interactive)
+  (let ((shift-select-mode nil))
+    (call-interactively #'backward-paragraph)))
+
 (defvar universal-keymap-mode-map (make-sparse-keymap)
   "Universal overide keymap.")
+
+(defun forward-paragraph-no-shift-select ()
+  "Like `forward-paragraph' but without shift selection."
+  (interactive)
+  (let ((shift-select-mode nil))
+    (call-interactively #'forward-paragraph)))
 
 ;;following keymaps must always be set
 (set-keys-on-map
  universal-keymap-mode-map
  "C-k" 'next-line
+ "C-S-i" 'backward-paragraph-no-shift-select
+ "C-S-k" 'forward-paragraph-no-shift-select
  "C-f" 'god-mode-all
  "C-j" 'left-char
  "C-l" 'right-char
@@ -41,6 +55,7 @@
  "C-d C-b" 'kill-current-buffer
  "C-c e" 'replace-elisp-with-result
  "M-ESC" 'delete-frame
+ "<backtab>" 'outline-hide-entry
  )
 
 

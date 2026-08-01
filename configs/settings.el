@@ -79,7 +79,8 @@
       (outline-minor-mode)
       (setq-local outline-regexp rgx))))
 
-(add-hook 'c-mode-hook (outline-mode-hook " *//#[#^L]*"))
+(add-hook 'c-mode-hook (outline-mode-hook "\\s-*//#[#^L]*"))
+(add-hook 'templ-ts-mode-hook (outline-mode-hook " *//#[#^L]*"))
 
 (setq-default tab-width 2)
 

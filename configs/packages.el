@@ -77,6 +77,7 @@
 ;;git for a /g/entlemen
 (use-package magit
   :load-path magit-path
+	:config (setq magit-define-global-key-bindings 'recommended)
   :ensure t)
 
 ;; Treesitter setup
