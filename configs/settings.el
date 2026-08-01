@@ -1,5 +1,8 @@
 ;;-*- lexical-binding:t -*-
 
+;; I like it nice and thin.
+(setq-default tab-width 2)
+
 ;;disable menu bar and tool bar
 (tool-bar-mode -1)
 (menu-bar-mode -1)
@@ -57,8 +60,6 @@
 (add-to-list 'custom-theme-load-path
 	     (concat user-emacs-directory "lisp/tao-theme"))
 (load-theme 'tao-yin)
-
-(setq initial-buffer-choice "~/welcome.org")
 
 ;;; following is to detect .bashrc in emacs, very usefull for
 ;;; inferior lisp processes. 
