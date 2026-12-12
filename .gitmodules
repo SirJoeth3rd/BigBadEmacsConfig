@@ -1,12 +1,12 @@
+[submodule "lisp/god-mode"]
+	path = lisp/god-mode
+	url = https://github.com/emacsorphanage/god-mode.git
 [submodule "lisp/vertico"]
 	path = lisp/vertico
 	url = https://github.com/minad/vertico.git
 [submodule "lisp/flycheck"]
 	path = lisp/flycheck
 	url = https://github.com/flycheck/flycheck.git
-[submodule "lisp/god-mode"]
-	path = lisp/god-mode
-	url = https://github.com/emacsorphanage/god-mode.git
 [submodule "lisp/company-mode"]
 	path = lisp/company-mode
 	url = https://github.com/company-mode/company-mode.git
