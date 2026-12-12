@@ -40,3 +40,15 @@
 [submodule "lisp/tempel"]
 	path = lisp/tempel
 	url = https://github.com/minad/tempel.git
+[submodule "lisp/dump-jump"]
+	path = lisp/dump-jump
+	url = https://github.com/jacktasia/dumb-jump.git
+[submodule "lisp/gptel"]
+	path = lisp/gptel
+	url = https://github.com/karthink/gptel.git
+[submodule "lisp/plz.el"]
+	path = lisp/plz.el
+	url = https://github.com/alphapapa/plz.el.git
+[submodule "lisp/slime"]
+	path = lisp/slime
+	url = https://github.com/slime/slime.git

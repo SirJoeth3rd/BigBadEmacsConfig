@@ -13,9 +13,15 @@
 
 (add-to-list 'load-path (concat user-emacs-directory "lisp"))
 
+(add-to-list 'load-path (concat user-emacs-directory "lisp/" "bend-mode/" "src/"))
+(require 'bend-mode)
+
+;; Note: ensure nil means package.el won't try to install the package ie ensuring the git submodule will be used
+
 ;;god-mode
 (use-package god-mode
   :load-path god-mode-path
+	:ensure nil
   :config
   (god-mode)
   (setq god-exempt-major-modes nil)
@@ -26,11 +32,11 @@
   (god-mode))
 
 ;; the search and replace you deserve
-(use-package visual-regexp
-  :ensure t)
+(use-package visual-regexp)
 
 (use-package vertico
   :load-path vertico-path
+	:ensure nil
   :config
   (vertico-mode)
   (setq vertico-cycle t))
@@ -51,6 +57,7 @@
 
 (use-package dired
 	:config
+	:ensure nil
 	(setq dired-dwim-target t)
 	:bind (
 				 :map dired-mode-map
@@ -59,11 +66,12 @@
 ;;syntax checker
 (use-package flycheck
   :load-path flycheck-path
-  :ensure t
+  :ensure nil
   :config (global-flycheck-mode))
 
 (use-package company
 	:load-path company-mode-path
+	:ensure nil
 	:demand t
 	:config
 	(add-hook 'after-init-hook 'global-company-mode)
@@ -85,11 +93,13 @@
 ;;eglot is built in
 (use-package eglot
   :ensure t
+	:ensure nil
   )
 
 ;;git for a /g/entlemen
 (use-package magit
   :load-path magit-path
+	:ensure nil
 	:config (setq magit-define-global-key-bindings 'recommended)
   :ensure t)
 
@@ -122,6 +132,7 @@
 ;;org mode with feminine sensibilities
 (use-package org-modern
   :load-path org-modern-path
+	:ensure nil
   :config
   (add-hook 'org-mode-hook #'org-modern-mode)
   (add-hook 'org-agenda-finalize-hook #'org-modern-agenda))
@@ -134,18 +145,67 @@
 
 ;; whitebox
 (load-file (concat user-emacs-directory "lisp/whitebox.el"))
+(load-file (concat user-emacs-directory "lisp/odin-mode.el"))
 
 ;; combobulate
 (use-package combobulate
+	:ensure nil
   :load-path combobulate-path
   :hook ((prog-mode . combobulate-mode)))
 
 ;; tempel -- reuse snippets
 (use-package tempel
+	:ensure nil
 	:load-path tempel-path)
 
 (use-package multiple-cursors
+	:ensure nil
 	:load-path multiple-cursors-path)
+
+(use-package dumb-jump
+  :ensure nil
+  :load-path dump-jump-path
+  :custom
+  (dumb-jump-prefer-searcher 'rg)
+  :config
+  (add-hook 'xref-backend-functions #'dumb-jump-xref-activate)
+	(setq
+	 xref-show-definitions-function #'xref-show-definitions-completing-read
+   xref-show-xrefs-function       #'xref-show-definitions-completing-read))
+
+(use-package gptel
+  :load-path gptel-path
+  :ensure nil
+  :config
+  (gptel-make-deepseek "DeepSeek"
+    :key "sk-1bfc109bae56477b9ad2475b8f5f6d50"
+    :stream t)
+	
+  (setq gptel-backend (cdr (assoc "DeepSeek" gptel--known-backends)))
+  (setq gptel-model 'deepseek-reasoner) ; Or 'deepseek-reasoner for R1
+	)
+
+(use-package slime
+  :ensure nil
+  :load-path slime-path
+  :commands (slime slime-connect)
+	:init
+	(show-paren-mode 1)
+	(add-to-list 'load-path (concat user-emacs-directory "lisp" "slime" "contrib"))
+  :config
+	(setq inferior-lisp-program "sbcl")
+  (slime-setup '(slime-fancy slime-repl slime-coalton))
+	(setq lisp-lambda-list-keyword-parameter-alignment t
+      lisp-lambda-list-keyword-alignment t
+      lisp-align-keywords-in-calls t)
+	(put 'make-instance 'common-lisp-indent-function 1)
+	(setq slime-lisp-implementations
+				'((sbcl ("sbcl") :coding-system utf-8-unix)))
+	(add-to-list 'auto-mode-alist '("\\.ct$" . lisp-mode)))
+
+(use-package nael
+	:ensure nil
+	:load-path nael-path)
 
 (provide 'packages)
 ;;; packages.el ends here
