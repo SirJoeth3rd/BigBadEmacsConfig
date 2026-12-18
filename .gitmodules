@@ -49,3 +49,9 @@
 [submodule "lisp/slime"]
 	path = lisp/slime
 	url = https://github.com/slime/slime.git
+[submodule "lisp/orderless"]
+	path = lisp/orderless
+	url = https://github.com/oantolin/orderless.git
+[submodule "lisp/consult"]
+	path = lisp/consult
+	url = https://github.com/minad/consult.git

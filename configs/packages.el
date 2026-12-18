@@ -13,10 +13,9 @@
 
 (add-to-list 'load-path (concat user-emacs-directory "lisp"))
 
-(add-to-list 'load-path (concat user-emacs-directory "lisp/" "bend-mode/" "src/"))
-(require 'bend-mode)
-
-;; Note: ensure nil means package.el won't try to install the package ie ensuring the git submodule will be used
+;; Note: ensure nil means package.el won't try to install the package ie ensuring the git submodule will be used.
+;; Note: please stop forgetting this. :init to run code before package loads and :config to run code after package loads.
+;; Note: :custom sets package customization variables, sometimes these variables symbols are void in this ctx so can't be set with :config.
 
 ;;god-mode
 (use-package god-mode
@@ -41,6 +40,30 @@
   (vertico-mode)
   (setq vertico-cycle t))
 
+;; TODO: checkout consult, especially consult-outline
+(use-package consult
+	:load-path consult-path
+	:ensure nil
+	:bind (
+				 ("C-x b" . consult-buffer)
+				 ("C-x M-:" . consult-complex-command)
+         ("C-x b" . consult-buffer)
+         ("C-x 4 b" . consult-buffer-other-window)
+         ("C-x 5 b" . consult-buffer-other-frame)
+         ("C-x t b" . consult-buffer-other-tab)
+         ("C-x r b" . consult-bookmark)
+         ("C-x p b" . consult-project-buffer)
+				 )
+	)
+
+(use-package orderless
+	:load-path orderless-path
+	:ensure nil
+	:custom
+	(completion-styles '(orderless basic))
+  (completion-category-overrides '((file (styles partial-completion))))
+  (completion-pcm-leading-wildcard t))
+
 (load (expand-file-name "extensions/vertico-sort.el" vertico-path))
 (setq vertico-sort-function 'vertico-sort-history-length-alpha)
 
@@ -56,9 +79,8 @@
 		(dired-find-file)))
 
 (use-package dired
-	:config
+	:config (setq dired-dwim-target t)
 	:ensure nil
-	(setq dired-dwim-target t)
 	:bind (
 				 :map dired-mode-map
 							("<return>" . dired-find-file-other-window-cond)))
@@ -90,7 +112,7 @@
 	)
 
 ;;eglot bro it's eglot
-;;eglot is built in
+;;eglot is built in now
 (use-package eglot
   :ensure t
 	:ensure nil
@@ -129,14 +151,6 @@
 	      (yaml "https://github.com/ikatyang/tree-sitter-yaml"))))
     )
 
-;;org mode with feminine sensibilities
-(use-package org-modern
-  :load-path org-modern-path
-	:ensure nil
-  :config
-  (add-hook 'org-mode-hook #'org-modern-mode)
-  (add-hook 'org-agenda-finalize-hook #'org-modern-agenda))
-
 ;; emacs built in folding
 ;; TODO: check out integration with imenu
 (use-package outline
@@ -146,12 +160,6 @@
 ;; whitebox
 (load-file (concat user-emacs-directory "lisp/whitebox.el"))
 (load-file (concat user-emacs-directory "lisp/odin-mode.el"))
-
-;; combobulate
-(use-package combobulate
-	:ensure nil
-  :load-path combobulate-path
-  :hook ((prog-mode . combobulate-mode)))
 
 ;; tempel -- reuse snippets
 (use-package tempel
@@ -202,10 +210,6 @@
 	(setq slime-lisp-implementations
 				'((sbcl ("sbcl") :coding-system utf-8-unix)))
 	(add-to-list 'auto-mode-alist '("\\.ct$" . lisp-mode)))
-
-(use-package nael
-	:ensure nil
-	:load-path nael-path)
 
 (provide 'packages)
 ;;; packages.el ends here
